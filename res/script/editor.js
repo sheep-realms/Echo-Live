@@ -156,7 +156,9 @@ $(document).ready(function() {
             )
         );
 
-        popupsCreate(Popups.palettePopups(echoLiveEditor.getPalettes()), '#popups-palette');
+        popupsCreate(Popups.palettePopups(echoLiveEditor.getPalettes(), {
+            colorIdentificationRules
+        }), '#popups-palette');
         $('#popups-palette .palette-page').eq(0).removeClass('hide');
         if (config.editor.color_picker.contrast_enable) $('#popups-palette').addClass('color-contrast-enable');
         $('#popups-palette .popups-palette-color-contrast .diff-dashboard').css('--bg-color', config.editor.color_picker.contrast_background_color)
@@ -999,7 +1001,7 @@ function updatePaletteHistory(data, updateDOM = true) {
     if (updateDOM) $paletteRecently.html(
         Popups.paletteContent({
             colors: list
-        })
+        }, colorIdentificationRules)
     );
 }
 
@@ -1009,7 +1011,7 @@ function loadPaletteHistory(list) {
     $paletteRecently.html(
         Popups.paletteContent({
             colors: list
-        })
+        }, colorIdentificationRules)
     );
 }
 

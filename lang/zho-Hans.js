@@ -136,6 +136,10 @@ const lang_zho_Hans = {
             fade_in: "淡入"
         }
     },
+    color_identification_rule: {
+        none: "无",
+        colorsym: "ColorSym"
+    },
     command: {
         common: {
             fail: {
@@ -803,6 +807,10 @@ const lang_zho_Hans = {
             protanopia_and_deuteranopia: {
                 _title: "红绿色盲",
                 _description: "绿色（安全）功能色会以蓝色（通用）代替，以便和功能差异较大的黄色（警告）和红色（危险）作出区分。"
+            },
+            color_identification_rule: {
+                _title: "色彩编码符号方案",
+                _description: "使用色彩编码符号为调色板标识颜色。"
             },
             link_underline: {
                 _title: "总是显示链接下划线",

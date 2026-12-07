@@ -879,6 +879,20 @@ $(document).ready(function() {
                 key: 'accessibility.high_contrast_outline_style'
             }, {
                 data: arr => {
+                    arr.push({
+                        title: $t(`color_identification_rule.none`, {}, ''),
+                        value: 'none'
+                    });
+                    echoLiveSystem.registry.forEach('color_identification_rule', e => {
+                        arr.push({
+                            title: $t(`color_identification_rule.${ e.name }`, {}, ''),
+                            value: e.name
+                        });
+                    });
+                },
+                key: 'accessibility.color_identification_rule'
+            }, {
+                data: arr => {
                     echoLiveSystem.registry.forEach('font_weight', e => {
                         arr.push({
                             title: $t(`font_weight.${ e.name }`, {}, ''),

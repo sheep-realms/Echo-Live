@@ -136,6 +136,10 @@ const lang_zho_Hant_TW = {
             fade_in: "淡入"
         }
     },
+    color_identification_rule: {
+        none: "無",
+        colorsym: "ColorSym"
+    },
     command: {
         common: {
             fail: {
@@ -803,6 +807,10 @@ const lang_zho_Hant_TW = {
             protanopia_and_deuteranopia: {
                 _title: "紅綠色盲",
                 _description: "綠色（安全）功能色會以藍色（通用）代替，以便和功能差異較大的黃色（警告）和紅色（危險）作出區分。"
+            },
+            color_identification_rule: {
+                _title: "色彩編碼符號方案",
+                _description: "使用色彩編碼符號為調色盤標識顏色。"
             },
             link_underline: {
                 _title: "總是顯示連結下劃線",

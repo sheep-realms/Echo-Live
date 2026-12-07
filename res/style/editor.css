@@ -1165,6 +1165,19 @@ select:focus {
     width: 100%;
     height: 100%;
     background-color: var(--color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#popups-palette .color-box .color .color-symbol {
+    flex: 1;
+    fill: black;
+    height: 100%;
+}
+
+#popups-palette .color-box .color .color-symbol.theme-light {
+    fill: white;
 }
 
 #popups-palette .popups-palette-accessibility {

@@ -1,5 +1,5 @@
 const config = {
-    "data_version": 18,
+    "data_version": 19,
     "global": {
         "language": "zho-Hans",
         "theme": "vanilla",
@@ -185,6 +185,7 @@ const config = {
         "high_contrast_outline_size": "2px",
         "high_contrast_outline_style": "solid",
         "protanopia_and_deuteranopia": false,
+        "color_identification_rule": "none",
         "link_underline": false,
         "animation_disable": false,
         "power_saving_mode": false,

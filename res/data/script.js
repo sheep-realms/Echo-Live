@@ -194,7 +194,8 @@ echoLiveSystem.registry.loadRegistry('script', 'name', [
             'echolive_class:fhui',
             'echolive_class:icon',
             'echolive_class:slot_installer',
-            'echolive_script:i18n'
+            'echolive_script:i18n',
+            'registry:color_identification_rule'
         ],
         src: 'res/script/editor-common.js'
     },

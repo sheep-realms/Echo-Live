@@ -1,6 +1,6 @@
 const APP_META = {
     name: 'Echo-Live',
-    version: '1.9.5',
+    version: '1.9.6',
     isBeta: false
 };
 

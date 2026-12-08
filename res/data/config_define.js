@@ -1,4 +1,4 @@
-const db_config_version = 18;
+const db_config_version = 19;
 
 const db_config_define = [
     {
@@ -1432,6 +1432,15 @@ const db_config_define = [
         default: false,
         from: 'accessible.drotanopia_and_deuteranopia',
         created: 10
+    }, {
+        name: 'accessibility.color_identification_rule',
+        icon: 'material:palette',
+        type: 'string',
+        default: 'none',
+        created: 19,
+        attribute: {
+            datalist: []
+        }
     }, {
         name: 'accessibility.link_underline',
         icon: 'material:format-underline',

@@ -57,6 +57,14 @@ echoLiveSystem.registry.init([
             value: undefined
         }
     }, {
+        name: 'color_identification_rule',
+        unique_key: 'name',
+        src: 'color_identification_rule.js',
+        default_data: {
+            name: undefined,
+            rules: undefined
+        }
+    }, {
         name: 'editor_controller',
         unique_key: 'name',
         src: 'editor_controller.js',

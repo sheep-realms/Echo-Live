@@ -292,9 +292,10 @@ class Popups {
     /**
      * 拾色器色板内容
      * @param {Object} palette 色板
+     * @param {Object[]} colorIdentificationRules 颜色编码规则
      * @returns {String} DOM
      */
-    static paletteContent(palette = {}) {
+    static paletteContent(palette = {}, colorIdentificationRules = []) {
         if (palette.colors.length <= 0) return '';
         let dom = '<div class="palette-list">';
         let firstGroup = false;
@@ -321,7 +322,17 @@ class Popups {
                     }, e.title?.name);
                 }
 
-                dom += `<button class="color-box" title="${ title.replace(/"/g, '&quot;') }" data-value="${ e.value.replace(/"/g, '') }" data-meta-name="${ palette.meta?.name?.replace(/"/g, '') ?? 'echolive:recently' }" style="--color: ${ e.value.replace(/"/g, '') };"><div class="color"></div></button>`;
+                let iconDOM = '';
+                if (Array.isArray(colorIdentificationRules) && colorIdentificationRules.length > 0) {
+                    const colorData = EchoLiveTools.analyzeColor(e.value);
+                    const rule = EchoLiveTools.findColorIdentificationRule(colorIdentificationRules, colorData);
+                    if (rule !== undefined) {
+                        const icon = Icon.getIcon(rule.icon);
+                        iconDOM = `<div class="color-symbol theme-${ colorData.color_theme }" aria-hidden="true">${ icon }</div>`;
+                    }
+                }
+
+                dom += `<button class="color-box" title="${ title.replace(/"/g, '&quot;') }" data-value="${ e.value.replace(/"/g, '') }" data-meta-name="${ palette.meta?.name?.replace(/"/g, '') ?? 'echolive:recently' }" style="--color: ${ e.value.replace(/"/g, '') };"><div class="color">${iconDOM}</div></button>`;
             } else if (e?.type === 'group') {
                 title = e.value;
 
@@ -360,12 +371,13 @@ class Popups {
     /**
      * 拾色器色板页面
      * @param {Object[]} palette 色板列表
+     * @param {Object[]} colorIdentificationRules 颜色编码规则
      * @returns {String} DOM
      */
-    static palettePage(palette = []) {
+    static palettePage(palette = [], colorIdentificationRules = []) {
         let dom = '';
         palette.forEach(e => {
-            dom += `<div class="palette-page hide" data-palette-id="${ e.meta.name }">${ Popups.paletteContent(e) }</div>`
+            dom += `<div class="palette-page hide" data-palette-id="${ e.meta.name }">${ Popups.paletteContent(e, colorIdentificationRules) }</div>`
         });
         return dom;
     }
@@ -433,6 +445,7 @@ class Popups {
      * @param {Object} data.height 高度
      * @param {String} data.height.min 最小高度
      * @param {String} data.height.max 最大高度
+     * @param {Object[]} data.colorIdentificationRules 颜色编码规则
      * @param {String} id ID
      * @returns {String} DOM
      */
@@ -446,6 +459,7 @@ class Popups {
                 min: '300px',
                 max: '300px'
             },
+            colorIdentificationRules: [],
             ...data
         }
 
@@ -482,7 +496,7 @@ class Popups {
             </div>
             <div class="popups-palette-content">
                 <div id="popups-palette-recently-content" class="palette-page hide" data-palette-id="echolive:recently"></div>
-                ${ Popups.palettePage(palette) }
+                ${ Popups.palettePage(palette, data.colorIdentificationRules) }
             </div>
             <div class="popups-palette-accessibility">
                 <span>${ $t('editor.palette.accessibility.tip') }</span>

@@ -58,5 +58,72 @@ echoLiveSystem.registry.loadRegistry('slot_settings_wrapper_after', 'name', [
                 <div class="danger"><div class="fg">${ $t('settings.functional_color.danger') }</div><div class="bg"></div></div>
             </div>`;
         }
+    }, {
+        name: 'accessibility.color_identification_rule',
+        value: (id, data) => {
+            const _item = (id) => {
+                return `<div class="item">
+                    <div class="icon-container" id="color-identification-${id}">
+                        <div class="icon" aria-hidden="true"></div>
+                    </div>
+                    <div class="title">${ $t('settings.color_identification.' + id) }</div>
+                </div>`
+            };
+
+            const colors = [
+                'red', 'yellow', 'blue', 'black', 'white',
+                'orange', 'green', 'brown', 'violet', 'pink', 'gray'
+            ]
+
+            const _getColorData = value => {
+                return {
+                    color: value,
+                    brightness: 'middle',
+                    alpha: 100
+                }
+            }
+
+            const _clear = () => {
+                $('.review-color-identification .icon-container .icon').text('');
+            };
+
+            const _render = value => {
+                _clear();
+                if (value === '' || value === 'none') return;
+                const regValue = echoLiveSystem.registry.getRegistryValue('color_identification_rule', value);
+                
+                if (regValue === undefined && !Array.isArray(regValue.rules)) return;
+
+                setTimeout(() => {
+                    colors.forEach(e => {
+                        const $sel = $(`#color-identification-${e} .icon`);
+                        const payload = EchoLiveTools.findColorIdentificationRule(regValue.rules, _getColorData(e));
+                        if (payload === undefined) return;
+                        $sel.html(Icon.getIcon(payload.icon));
+                    });
+                })
+            }
+
+            data.onReady(_render);
+            data.onInputChange(_render);
+
+            return `<div class="review-color-identification" aria-label="${ $t('settings.label.accessibility_color_identification') }">
+                <div class="row">
+                    ${ _item('red') }
+                    ${ _item('yellow') }
+                    ${ _item('blue') }
+                    ${ _item('black') }
+                    ${ _item('white') }
+                </div>
+                <div class="row">
+                    ${ _item('orange') }
+                    ${ _item('green') }
+                    ${ _item('brown') }
+                    ${ _item('violet') }
+                    ${ _item('pink') }
+                    ${ _item('gray') }
+                </div>
+            </div>`;
+        }
     }
 ]);

@@ -26,6 +26,10 @@
 [常见问题](https://sheep-realms.github.io/Echo-Live-Doc/main/faq/) · 
 [更新升级](https://sheep-realms.github.io/Echo-Live-Doc/main/update/)
 
+## 无障碍辅助技术
+
+本项目支持以下无障碍辅助技术：键盘导航、屏幕阅读器支持、色盲/色弱视觉调整、色彩编码符号、减少动画效果。
+
 ## 另见
 - [如何为 Echo-Live 项目作出贡献？](CONTRIBUTING.md)
 - [授权协议与声明](copyright.md)

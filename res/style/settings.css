@@ -1224,3 +1224,113 @@ a.settings-link-bar:active {
     position: relative;
     top: -0.025rem;
 }
+
+
+.review-color-identification {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--gap-middle);
+    padding-top: var(--gap-middle);
+}
+
+.review-color-identification .row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--gap-small);
+}
+
+.review-color-identification .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: var(--gap-small);
+    gap: var(--gap-small);
+}
+
+.review-color-identification .item .icon-container {
+    width: var(--height-component-large);
+    height: var(--height-component-large);
+    box-sizing: border-box;
+}
+
+.review-color-identification .item .icon-container .icon {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.review-color-identification .item .title {
+    color: var(--text-primary);
+}
+
+#color-identification-red {
+    background-color: #dc2626;
+    border: 2px #dc2626 solid;
+    fill: #ffffff;
+}
+
+#color-identification-yellow {
+    background-color: #ca8a04;
+    border: 2px #ca8a04 solid;
+    fill: #ffffff;
+}
+
+#color-identification-blue {
+    background-color: #2563eb;
+    border: 2px #2563eb solid;
+    fill: #ffffff;
+}
+
+#color-identification-black {
+    background-color: #030712;
+    border: 2px #030712 solid;
+    fill: #ffffff;
+}
+
+#color-identification-white {
+    background-color: #f9fafb;
+    border: 2px #d1d5db solid;
+    fill: #030712;
+}
+
+#color-identification-orange {
+    background-color: #ea580c;
+    border: 2px #ea580c solid;
+    fill: #ffffff;
+}
+
+#color-identification-green {
+    background-color: #16a34a;
+    border: 2px #16a34a solid;
+    fill: #ffffff;
+}
+
+#color-identification-brown {
+    background-color: #795649;
+    border: 2px #795649 solid;
+    fill: #ffffff;
+}
+
+#color-identification-violet {
+    background-color: #7c3aed;
+    border: 2px #7c3aed solid;
+    fill: #ffffff;
+}
+
+#color-identification-pink {
+    background-color: #db2777;
+    border: 2px #db2777 solid;
+    fill: #ffffff;
+}
+
+#color-identification-gray {
+    background-color: #6b7280;
+    border: 2px #6b7280 solid;
+    fill: #ffffff;
+}

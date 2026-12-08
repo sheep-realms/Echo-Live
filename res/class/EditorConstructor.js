@@ -328,7 +328,7 @@ class Popups {
                     const rule = EchoLiveTools.findColorIdentificationRule(colorIdentificationRules, colorData);
                     if (rule !== undefined) {
                         const icon = Icon.getIcon(rule.icon);
-                        iconDOM = `<div class="color-symbol theme-${ colorData.color_theme }">${ icon }</div>`;
+                        iconDOM = `<div class="color-symbol theme-${ colorData.color_theme }" aria-hidden="true">${ icon }</div>`;
                     }
                 }
 

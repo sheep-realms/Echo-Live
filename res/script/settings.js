@@ -91,6 +91,10 @@ function getSettingsSlotParameters(id) {
                 const value = getSettingsItemValue(id);
                 method(value);
             });
+        },
+        onReady: method => {
+            const value = getSettingsItemValue(id);
+            method(value);
         }
     }
 }

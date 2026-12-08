@@ -810,7 +810,7 @@ const lang_zho_Hant_HK = {
             },
             color_identification_rule: {
                 _title: "色彩編碼符號方案",
-                _description: "使用色彩編碼符號為調色板標識顏色。"
+                _description: "使用色彩編碼符號為調色板標識顏色。<br>色彩編碼符號是一種用於表達色彩信息的輔助符號，可幫助色盲人士識別顏色。"
             },
             link_underline: {
                 _title: "總是顯示鏈接下劃線",
@@ -2060,6 +2060,19 @@ const lang_zho_Hant_HK = {
     },
     settings: {
         unknown_config_type: "暫不支持修改此配置",
+        color_identification: {
+            black: "黑色",
+            blue: "藍色",
+            brown: "棕色",
+            gray: "灰色",
+            green: "綠色",
+            orange: "橙色",
+            pink: "粉紅色",
+            red: "紅色",
+            violet: "紫色",
+            white: "白色",
+            yellow: "黃色"
+        },
         config_input: {
             config_from_future: {
                 title: "配置文件來自未來版本",
@@ -2115,6 +2128,7 @@ const lang_zho_Hant_HK = {
         },
         label: {
             accessibility_color_card: "參考色卡",
+            accessibility_color_identification: "色彩編碼符號圖例",
             config_changed: "配置已更改",
             config_output: "導出配置內容"
         },

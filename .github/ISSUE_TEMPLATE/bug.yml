@@ -1,0 +1,50 @@
+name: 提交 BUG
+description: 报告 Echo-Live 存在的故障
+labels: ["BUG"]
+type: Bug
+body:
+  - type: checkboxes
+    id: check-list
+    attributes:
+      label: 提交 BUG 前检查单
+      description: 请先完成以下检查，并对通过检查的项目打勾。
+      options:
+        - label: 我已确认 Echo-Live 的最新发行版本中依然存在此问题。
+        - label: 我已确认近期没有其他人提出类似问题。
+        - label: 我已确认该问题为 Echo-Live 自身问题而非其下游分支、依赖项目（例如 [Echo](https://github.com/sheep-realms/Echo)）或联动项目的问题。
+        - label: 我已确认该问题并非需要[私密报告](https://github.com/sheep-realms/Echo-Live/security/policy)的安全漏洞。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述
+      description: |
+        请详细描述您遇到的问题，告诉我们如何复现此问题。<br>
+        您还可以将截图粘贴至此处以更好地描述问题。
+      placeholder: 请在此描述您遇到的问题...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Echo-Live 版本
+      description: 请填写发生此问题的 Echo-Live 版本。如果您知道该问题发生在多个版本，您也可以填写多个版本。
+      placeholder: 例如：1.8.0
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: 配置文件
+      description: |
+        请提供您的配置文件（`config.js`）内容。<br>
+        如果您的配置文件中包含私密信息（例如私密 WebSocket 服务器地址），请覆盖私密信息。<br>
+        如果您确信该问题与您的配置无关，或者您完全掌握了问题是如何发生的，您可以清空此内容。
+      value: |
+        <details>
+        <summary>配置文件</summary>
+        
+        ```
+        （请将配置文件内容粘贴自此处，替换此行）
+        ```
+        
+        </details>

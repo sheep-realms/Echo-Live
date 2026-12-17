@@ -1,0 +1,26 @@
+name: 提交建议
+description: 如果有什么想法，可以在此提出！
+labels: ["提议"]
+type: Feature
+body:
+  - type: checkboxes
+    id: check-list
+    attributes:
+      label: 提交建议前检查单
+      description: 请先完成以下检查，并对通过检查的项目打勾。
+      options:
+        - label: 我已确认 Echo-Live 近期没有类似更新。
+        - label: 我已确认近期没有其他人提出类似提议。
+  - type: textarea
+    id: suggest
+    attributes:
+      label: 提议内容
+      placeholder: 请在此处输入您的提议...
+    validations:
+      required: true
+  - type: textarea
+    id: suggest
+    attributes:
+      label: 实现方法
+      description: 如果您知道如何实现。
+      placeholder: 请在此处输入您的实现方法...

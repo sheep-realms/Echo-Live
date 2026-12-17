@@ -4,7 +4,7 @@ labels: ["提议"]
 type: Feature
 body:
   - type: checkboxes
-    id: check-list
+    id: check-list-feature
     attributes:
       label: 提交建议前检查单
       description: 请先完成以下检查，并对通过检查的项目打勾。
@@ -19,7 +19,7 @@ body:
     validations:
       required: true
   - type: textarea
-    id: suggest
+    id: how-to-do
     attributes:
       label: 实现方法
       description: 如果您知道如何实现。

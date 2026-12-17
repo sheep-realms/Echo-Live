@@ -4,7 +4,7 @@ labels: ["BUG"]
 type: Bug
 body:
   - type: checkboxes
-    id: check-list
+    id: check-list-bug
     attributes:
       label: 提交 BUG 前检查单
       description: 请先完成以下检查，并对通过检查的项目打勾。
